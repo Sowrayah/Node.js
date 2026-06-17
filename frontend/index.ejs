@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRATIQUE BACK END</title>
+</head>
+
+<body>
+
+<h1>PRATIQUE BACK END</h1>
+
+<!-- FORMULAIRE AJOUT -->
+<form action="/enregistrement" method="POST">
+
+    <input type="text" name="nom" placeholder="nom">
+    <input type="text" name="prenom" placeholder="prenom">
+    <input type="number" name="age" placeholder="age">
+
+    <button type="submit">Ajouter</button>
+
+</form>
+
+<br>
+
+<!-- TABLE -->
+<table border="1">
+
+    <tr>
+        <th>NOM</th>
+        <th>PRENOM</th>
+        <th>AGE</th>
+        <th>ACTION</th>
+        <th>MODIFIER</th>
+    </tr>
+
+    <% for (let i = 0; i < resultat.length; i++) { %>
+
+    <tr>
+        <td><%= resultat[i].nom %></td>
+        <td><%= resultat[i].prenom %></td>
+        <td><%= resultat[i].age %></td>
+
+        <td>
+            <a href="/supprimer/<%= resultat[i].idArtiste %>">
+                supprimer
+            </a>
+        </td>
+         
+        <td><a href="/modifier/<%= resultat[i].idArtiste %>">modifier</a></td>
+    </tr>
+    
+
+    <% } %>
+
+</table>
+
+</body>
+</html>
